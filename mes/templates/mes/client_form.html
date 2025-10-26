@@ -1,0 +1,36 @@
+{% extends 'mes/base.html' %}
+
+{% block content %}
+<h1>{% if form.instance.pk %}Редактировать клиента{% else %}Добавить клиента{% endif %}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="mb-3">
+        <label for="{{ form.email.id_for_label }}" class="form-label">Email</label>
+        {{ form.email }}
+        {% if form.email.errors %}
+        <div class="text-danger">{{ form.email.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="mb-3">
+        <label for="{{ form.full_name.id_for_label }}" class="form-label">Ф.И.О.</label>
+        {{ form.full_name }}
+        {% if form.full_name.errors %}
+        <div class="text-danger">{{ form.full_name.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="mb-3">
+        <label for="{{ form.comment.id_for_label }}" class="form-label">Комментарий</label>
+        {{ form.comment }}
+        {% if form.comment.errors %}
+        <div class="text-danger">{{ form.comment.errors }}</div>
+        {% endif %}
+    </div>
+
+    <button type="submit" class="btn btn-success">Сохранить</button>
+    <a href="{% url 'client_list' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}
