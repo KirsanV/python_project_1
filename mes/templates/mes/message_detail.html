@@ -1,0 +1,35 @@
+{% extends 'mes/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">Информация о сообщении</h4>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <tr>
+                        <th>Тема:</th>
+                        <td>{{ message.subject }}</td>
+                    </tr>
+                    <tr>
+                        <th>Тело сообщения:</th>
+                        <td><pre>{{ message.body }}</pre></td>
+                    </tr>
+                    <tr>
+                        <th>Владелец:</th>
+                        <td>{{ message.owner.username }}</td>
+                    </tr>
+                </table>
+                
+                <div class="mt-3">
+                    <a href="{% url 'message_edit' message.pk %}" class="btn btn-warning">Редактировать</a>
+                    <a href="{% url 'message_delete' message.pk %}" class="btn btn-danger">Удалить</a>
+                    <a href="{% url 'message_list' %}" class="btn btn-secondary">Назад к списку</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

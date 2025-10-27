@@ -8,6 +8,8 @@ from django.views.decorators.cache import cache_page
 from .models import Client, Message, Mailing, MailingAttempt
 from .forms import ClientForm, MessageForm, MailingForm
 from .services import send_mailing
+from django.views.generic import DetailView
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 
 def owner_or_manager_required(model_class):
@@ -405,3 +407,41 @@ def mailing_attempts_list(request):
         attempts = MailingAttempt.objects.filter(mailing__in=user_mailings).order_by('-attempt_time')
 
     return render(request, 'mes/mailing_attempts_list.html', {'attempts': attempts})
+
+
+class ClientDetailView(LoginRequiredMixin, DetailView):
+    model = Client
+    template_name = 'mes/client_detail.html'
+    context_object_name = 'client'
+
+    def get_queryset(self):
+        if self.request.user.groups.filter(name='Managers').exists():
+            return Client.objects.all()
+        return Client.objects.filter(owner=self.request.user)
+
+
+class MessageDetailView(LoginRequiredMixin, DetailView):
+    model = Message
+    template_name = 'mes/message_detail.html'
+    context_object_name = 'message'
+
+    def get_queryset(self):
+        if self.request.user.groups.filter(name='Managers').exists():
+            return Message.objects.all()
+        return Message.objects.filter(owner=self.request.user)
+
+
+class MailingDetailView(LoginRequiredMixin, DetailView):
+    model = Mailing
+    template_name = 'mes/mailing_detail.html'
+    context_object_name = 'mailing'
+
+    def get_queryset(self):
+        if self.request.user.groups.filter(name='Managers').exists():
+            return Mailing.objects.all()
+        return Mailing.objects.filter(owner=self.request.user)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['attempts'] = MailingAttempt.objects.filter(mailing=self.object).order_by('-attempt_time')
+        return context

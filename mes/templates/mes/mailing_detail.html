@@ -1,0 +1,99 @@
+{% extends 'mes/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">Информация о рассылке</h4>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <tr>
+                        <th>ID:</th>
+                        <td>{{ mailing.id }}</td>
+                    </tr>
+                    <tr>
+                        <th>Статус:</th>
+                        <td>
+                            <span class="badge 
+                                {% if mailing.status == 'created' %}bg-secondary
+                                {% elif mailing.status == 'started' %}bg-success
+                                {% elif mailing.status == 'completed' %}bg-primary
+                                {% else %}bg-dark{% endif %}">
+                                {{ mailing.get_status_display }}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Время начала:</th>
+                        <td>{{ mailing.start_time|date:"d.m.Y H:i" }}</td>
+                    </tr>
+                    <tr>
+                        <th>Время окончания:</th>
+                        <td>{{ mailing.end_time|date:"d.m.Y H:i" }}</td>
+                    </tr>
+                    <tr>
+                        <th>Сообщение:</th>
+                        <td>{{ mailing.message.subject }}</td>
+                    </tr>
+                    <tr>
+                        <th>Количество получателей:</th>
+                        <td>{{ mailing.clients.count }}</td>
+                    </tr>
+                    <tr>
+                        <th>Владелец:</th>
+                        <td>{{ mailing.owner.username }}</td>
+                    </tr>
+                </table>
+                
+                <div class="mt-3">
+                    {% if mailing.owner == user %}
+                        <a href="{% url 'send_mailing' mailing.pk %}" class="btn btn-info">Отправить</a>
+                    {% endif %}
+                    <a href="{% url 'mailing_edit' mailing.pk %}" class="btn btn-warning">Редактировать</a>
+                    <a href="{% url 'mailing_delete' mailing.pk %}" class="btn btn-danger">Удалить</a>
+                    <a href="{% url 'mailing_list' %}" class="btn btn-secondary">Назад к списку</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Попытки рассылки -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">Попытки отправки</h5>
+            </div>
+            <div class="card-body">
+                {% if attempts %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Время</th>
+                                    <th>Статус</th>
+                                    <th>Ответ сервера</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for attempt in attempts %}
+                                <tr>
+                                    <td>{{ attempt.attempt_time|date:"d.m.Y H:i" }}</td>
+                                    <td>
+                                        <span class="badge {% if attempt.status == 'success' %}bg-success{% else %}bg-danger{% endif %}">
+                                            {{ attempt.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>{{ attempt.server_response|truncatewords:5 }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted">Попыток отправки пока нет</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
