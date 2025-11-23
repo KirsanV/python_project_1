@@ -1,0 +1,90 @@
+{% extends 'mes/base.html' %}
+
+{% block content %}
+<h1>Статистика</h1>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Всего рассылок</h5>
+                <p class="card-text display-4">{{ total_mailings }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Активные рассылки</h5>
+                <p class="card-text display-4">{{ active_mailings }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Уникальные клиенты</h5>
+                <p class="card-text display-4">{{ total_clients }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Всего попыток</h5>
+                <p class="card-text display-4">{{ total_attempts }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Успешные попытки</h5>
+                <p class="card-text display-4">{{ successful_attempts }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-danger mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Неуспешные попытки</h5>
+                <p class="card-text display-4">{{ failed_attempts }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if total_users %}
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card text-white bg-secondary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Всего пользователей</h5>
+                <p class="card-text display-4">{{ total_users }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card text-white bg-dark mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Заблокированных</h5>
+                <p class="card-text display-4">{{ blocked_users }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="mt-4">
+    <a href="{% url 'mailing_attempts_list' %}" class="btn btn-primary">Подробные попытки</a>
+    <a href="{% url 'home' %}" class="btn btn-secondary">На главную</a>
+</div>
+{% endblock %}
